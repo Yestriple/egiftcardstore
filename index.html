@@ -1,0 +1,888 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GiftVault · USDT Gift Card Store</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f4f7fc;
+      padding: 1rem 2rem 3rem;
+      color: #0b1a2e;
+    }
+
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo i {
+      font-size: 2.2rem;
+      color: #1e3a8a;
+      background: #e0e9ff;
+      padding: 10px;
+      border-radius: 18px;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0b1a2e;
+    }
+
+    .logo span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #3d5a80;
+      margin-left: 8px;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      max-width: 400px;
+      margin: 0.5rem 1rem;
+    }
+
+    .search-wrapper i {
+      position: relative;
+      left: 36px;
+      top: 2px;
+      color: #6b7d9b;
+      font-size: 1rem;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      padding: 0.9rem 1rem 0.9rem 2.8rem;
+      border: 1px solid #d0dbe9;
+      border-radius: 60px;
+      font-size: 1rem;
+      background: white;
+      outline: none;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(0, 20, 50, 0.03);
+    }
+
+    .search-wrapper input:focus {
+      border-color: #1e3a8a;
+      box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
+    }
+
+    /* Main layout */
+    .store-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .store-layout {
+        grid-template-columns: 1fr;
+      }
+      body {
+        padding: 1rem;
+      }
+    }
+
+    /* Cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gift-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.5rem 1rem 1.2rem;
+      box-shadow: 0 10px 20px -8px rgba(0, 20, 40, 0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #edf2f9;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .gift-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -10px rgba(0, 60, 120, 0.15);
+      border-color: #c7d9f0;
+    }
+
+    .card-logo {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      color: #1e3a8a;
+      background: #f0f5ff;
+      border-radius: 18px;
+      margin-bottom: 1rem;
+    }
+
+    .card-logo i {
+      font-size: 2.6rem;
+    }
+
+    .gift-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #0b1a2e;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #3d5a80;
+      margin-bottom: 1.2rem;
+    }
+
+    .discount-badge {
+      background: #d9f0e9;
+      color: #036b4b;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      letter-spacing: 0.3px;
+    }
+
+    .buy-btn {
+      background: #1e3a8a;
+      color: white;
+      border: none;
+      padding: 0.8rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: auto;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+    }
+
+    .buy-btn i {
+      font-size: 1rem;
+    }
+
+    .buy-btn:hover {
+      background: #0f2a60;
+    }
+
+    .buy-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ---------- RIGHT PANEL (PAYMENT / CHECKOUT) ---------- */
+    .payment-panel {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 20px 35px -10px rgba(0, 20, 40, 0.12);
+      border: 1px solid #e6eefb;
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.8rem;
+    }
+
+    .panel-title i {
+      font-size: 1.8rem;
+      color: #1e3a8a;
+      background: #e9f0ff;
+      padding: 12px;
+      border-radius: 20px;
+    }
+
+    .panel-title h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .selected-summary {
+      background: #f7faff;
+      border-radius: 22px;
+      padding: 1.2rem 1.2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #d9e6ff;
+    }
+
+    .selected-summary .card-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #0b1a2e;
+    }
+
+    .selected-summary .price-line {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .original-price {
+      text-decoration: line-through;
+      color: #8a9bb5;
+      font-size: 0.9rem;
+    }
+
+    .discount-price {
+      font-weight: 700;
+      color: #0f5c3f;
+      font-size: 1.2rem;
+    }
+
+    .usdt-amount {
+      background: #0b1a2e;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    .divider {
+      height: 1px;
+      background: #d9e2f0;
+      margin: 1.2rem 0;
+    }
+
+    .payment-methods h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #5f7393;
+      margin-bottom: 0.8rem;
+    }
+
+    .crypto-row {
+      background: #f7faff;
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.8rem;
+      border: 1px solid #dce8fa;
+      font-size: 0.85rem;
+      word-break: break-all;
+    }
+
+    .crypto-row .network {
+      font-weight: 700;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .crypto-row .address {
+      font-family: monospace;
+      background: #eef3fd;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #0b1a2e;
+      display: inline-block;
+      word-break: break-all;
+    }
+
+    .upload-area {
+      margin: 1.5rem 0 1rem;
+    }
+
+    .upload-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+      color: #0b1a2e;
+    }
+
+    .file-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px dashed #9bb6dd;
+      border-radius: 20px;
+      background: #f7faff;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .email-input {
+      width: 100%;
+      padding: 1rem 1rem;
+      border-radius: 20px;
+      border: 1px solid #d0dbe9;
+      font-size: 0.9rem;
+      margin: 0.5rem 0 1.2rem;
+      outline: none;
+      background: white;
+    }
+
+    .email-input:focus {
+      border-color: #1e3a8a;
+    }
+
+    .confirm-btn {
+      background: #0b1a2e;
+      color: white;
+      border: none;
+      padding: 1rem;
+      width: 100%;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .confirm-btn:hover {
+      background: #1e3a8a;
+    }
+
+    .confirm-btn i {
+      font-size: 1.1rem;
+    }
+
+    .message {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      padding: 0.7rem 1rem;
+      border-radius: 40px;
+      text-align: center;
+      background: #e2f2e9;
+      color: #036b4b;
+      display: none;
+    }
+
+    .message.error {
+      background: #ffe4e2;
+      color: #b11f1f;
+    }
+
+    .message.show {
+      display: block;
+    }
+
+    .no-cards {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      background: white;
+      border-radius: 30px;
+      color: #5f7393;
+      font-weight: 500;
+    }
+
+    /* currency selector inside each card - small */
+    .card-currency-selector {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      margin-top: 4px;
+    }
+
+    .currency-opt {
+      background: #f0f5ff;
+      border: 1px solid #ccddef;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      color: #1e3a8a;
+      cursor: pointer;
+      transition: all 0.1s;
+    }
+
+    .currency-opt.active {
+      background: #1e3a8a;
+      color: white;
+      border-color: #1e3a8a;
+    }
+
+    .denom-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .denom-opt {
+      background: #f2f6fd;
+      border-radius: 30px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid #d6e2f0;
+      color: #173b70;
+      cursor: pointer;
+    }
+
+    .denom-opt.active {
+      background: #1e3a8a;
+      color: white;
+      border-color: #1e3a8a;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">
+      <i class="fas fa-gift"></i>
+      <h1>GiftVault <span>· USDT store</span></h1>
+    </div>
+    <div class="search-wrapper">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search gift card (e.g., Steam, Amazon, Visa)...">
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="store-layout">
+    <!-- LEFT: CARDS GRID -->
+    <div id="cardsGrid" class="cards-grid"></div>
+
+    <!-- RIGHT: PAYMENT PANEL -->
+    <div class="payment-panel" id="paymentPanel">
+      <div class="panel-title">
+        <i class="fas fa-coins"></i>
+        <h2>Payment details</h2>
+      </div>
+      <div id="selectedCardInfo" class="selected-summary">
+        <div class="card-name" id="selectedCardName">No card selected</div>
+        <div class="price-line">
+          <span>You pay:</span>
+          <span><span class="discount-price" id="payPrice">—</span> <span class="original-price" id="originalPrice"></span></span>
+        </div>
+        <div id="usdtEquivalent" class="usdt-amount">≈ 0 USDT</div>
+      </div>
+
+      <div class="payment-methods">
+        <h4><i class="fas fa-network-wired"></i> USDT networks</h4>
+        <div class="crypto-row">
+          <div class="network"><i class="fas fa-bolt"></i> BNB Smart Chain (BEP20)</div>
+          <div class="address" id="bep20Address">0xcf72c65ade6238c5ca904d5ff796a0bcff147e7f</div>
+        </div>
+        <div class="crypto-row">
+          <div class="network"><i class="fas fa-circle-nodes"></i> TRON (TRC20)</div>
+          <div class="address" id="trc20Address">THX7aZumSYBwB7oRRzA7X7MuNRcX8kF6dd</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Upload screenshot + email -->
+      <div class="upload-area">
+        <div class="upload-label"><i class="fas fa-camera"></i> Upload payment screenshot</div>
+        <input type="file" id="screenshotInput" class="file-input" accept="image/*">
+      </div>
+
+      <div>
+        <div class="upload-label"><i class="fas fa-envelope"></i> Email to receive eCodes</div>
+        <input type="email" id="emailInput" class="email-input" placeholder="you@example.com">
+      </div>
+
+      <button class="confirm-btn" id="confirmPaymentBtn">
+        <i class="fas fa-check-circle"></i> Confirm &amp; send eCodes
+      </button>
+      <div id="formMessage" class="message"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- CONFIG ----------
+    // List of gift card brands with icons (FontAwesome) & base discount (10-15%)
+    const giftCardBrands = [
+      { name: 'Steam', icon: 'fa-steam' },
+      { name: 'PlayStation', icon: 'fa-playstation' },
+      { name: 'Xbox', icon: 'fa-xbox' },
+      { name: 'Netflix', icon: 'fa-tv' },
+      { name: 'Spotify', icon: 'fa-spotify' },
+      { name: 'Visa', icon: 'fa-cc-visa' },
+      { name: 'Mastercard', icon: 'fa-cc-mastercard' },
+      { name: 'Sephora', icon: 'fa-paint-brush' },
+      { name: 'Walmart', icon: 'fa-shopping-cart' },
+      { name: 'Target', icon: 'fa-bullseye' },
+      { name: 'Nike', icon: 'fa-shoe-prints' },
+      { name: 'Adidas', icon: 'fa-shoe-prints' },
+      { name: 'Roblox', icon: 'fa-gamepad' },
+      { name: 'Razer Gold', icon: 'fa-razer' },
+      { name: 'Uber', icon: 'fa-uber' },
+      { name: 'Airbnb', icon: 'fa-airbnb' },
+      { name: 'eBay', icon: 'fa-ebay' },
+      { name: 'Best Buy', icon: 'fa-tag' },
+      { name: 'Starbucks', icon: 'fa-coffee' },
+      { name: 'Nintendo eShop', icon: 'fa-nintendo-switch' },
+      { name: "Macy's", icon: 'fa-store' },
+      { name: 'Nordstrom', icon: 'fa-store-alt' },
+      // more cards to make the store rich
+      { name: 'Amazon', icon: 'fa-amazon' },
+      { name: 'Apple', icon: 'fa-apple' },
+      { name: 'Google Play', icon: 'fa-google-play' },
+      { name: 'H&M', icon: 'fa-tshirt' },
+      { name: 'Zara', icon: 'fa-tshirt' },
+      { name: 'Home Depot', icon: 'fa-tools' },
+      { name: 'Lowe\'s', icon: 'fa-tools' },
+      { name: 'Costco', icon: 'fa-warehouse' },
+      { name: 'CVS', icon: 'fa-prescription-bottle' },
+      { name: 'Walgreens', icon: 'fa-prescription-bottle' },
+      { name: 'Delta', icon: 'fa-plane' },
+      { name: 'American Airlines', icon: 'fa-plane' },
+      { name: 'Southwest', icon: 'fa-plane' },
+      { name: 'Hotel.com', icon: 'fa-hotel' },
+      { name: 'Expedia', icon: 'fa-hotel' },
+      { name: 'Grubhub', icon: 'fa-utensils' },
+      { name: 'DoorDash', icon: 'fa-motorcycle' },
+      { name: 'Instacart', icon: 'fa-carrot' },
+      { name: 'Lyft', icon: 'fa-car' },
+      { name: 'Shell', icon: 'fa-gas-pump' },
+      { name: 'BP', icon: 'fa-gas-pump' },
+      { name: 'American Eagle', icon: 'fa-tshirt' },
+      { name: 'Gap', icon: 'fa-tshirt' },
+      { name: 'Old Navy', icon: 'fa-tshirt' },
+      { name: 'Victoria\'s Secret', icon: 'fa-venus' },
+      { name: 'Bath & Body Works', icon: 'fa-spa' },
+      { name: 'Lululemon', icon: 'fa-dumbbell' },
+      { name: 'REI', icon: 'fa-mountain' },
+      { name: 'Dick\'s Sporting Goods', icon: 'fa-basketball' },
+      { name: 'GameStop', icon: 'fa-gamepad' },
+      { name: 'Chipotle', icon: 'fa-pepper-hot' },
+      { name: 'Domino\'s', icon: 'fa-pizza-slice' },
+      { name: 'Pizza Hut', icon: 'fa-pizza-slice' },
+      { name: 'Subway', icon: 'fa-subway' },
+      { name: 'Dunkin\'', icon: 'fa-coffee' },
+      { name: 'Panera', icon: 'fa-bread-slice' },
+      { name: 'Whole Foods', icon: 'fa-leaf' },
+      { name: 'Kroger', icon: 'fa-shopping-basket' },
+      { name: 'Walgreens', icon: 'fa-clinic-medical' },
+      // extra fun ones
+      { name: 'Sony', icon: 'fa-sony' },
+      { name: 'Microsoft', icon: 'fa-microsoft' },
+      { name: 'Epic Games', icon: 'fa-epic-games' },
+      { name: 'Discord', icon: 'fa-discord' },
+      { name: 'Twitch', icon: 'fa-twitch' },
+      { name: 'Etsy', icon: 'fa-etsy' },
+      { name: 'Wayfair', icon: 'fa-couch' },
+      { name: 'IKEA', icon: 'fa-couch' }
+    ];
+
+    // Denominations (base in USD, but can be displayed in different currencies)
+    const denominationsUSD = [10, 20, 25, 30, 40, 50, 75, 100, 150, 200, 250, 300, 400, 500, 600, 700, 800, 900, 1000];
+
+    // Currency options with symbols & approximate conversion rates from USD
+    const currencies = [
+      { code: 'USD', symbol: '$', rate: 1 },          // US Dollar
+      { code: 'EUR', symbol: '€', rate: 0.92 },       // Euro
+      { code: 'AUD', symbol: 'A$', rate: 1.52 },      // Australian Dollar
+      { code: 'CAD', symbol: 'C$', rate: 1.37 },      // Canadian Dollar
+      { code: 'GBP', symbol: '£', rate: 0.79 }        // British Pound
+    ];
+
+    // Discount range: 10% to 15% off (randomised per brand but consistent)
+    const discountPercentages = {};
+    giftCardBrands.forEach(brand => {
+      // deterministic pseudo-random between 10 and 15 based on name
+      let hash = 0;
+      for (let i = 0; i < brand.name.length; i++) {
+        hash = ((hash << 5) - hash) + brand.name.charCodeAt(i);
+        hash |= 0;
+      }
+      const disc = 10 + (Math.abs(hash) % 6); // 10..15
+      discountPercentages[brand.name] = disc;
+    });
+
+    // ----- STATE -----
+    let selectedCard = null; // { brand, denomination, currencyCode }
+    let currentSearchTerm = '';
+
+    // USD to USDT rate: assume 1 USD = 1 USDT for simplicity (or could be adjusted)
+    const USD_TO_USDT = 1.0;
+
+    // DOM elements
+    const cardsGrid = document.getElementById('cardsGrid');
+    const searchInput = document.getElementById('searchInput');
+    const selectedCardNameEl = document.getElementById('selectedCardName');
+    const payPriceEl = document.getElementById('payPrice');
+    const originalPriceEl = document.getElementById('originalPrice');
+    const usdtEquivalentEl = document.getElementById('usdtEquivalent');
+    const confirmBtn = document.getElementById('confirmPaymentBtn');
+    const formMessage = document.getElementById('formMessage');
+    const screenshotInput = document.getElementById('screenshotInput');
+    const emailInput = document.getElementById('emailInput');
+    const bep20AddressEl = document.getElementById('bep20Address');
+    const trc20AddressEl = document.getElementById('trc20Address');
+
+    // Set crypto addresses
+    bep20AddressEl.textContent = '0xcf72c65ade6238c5ca904d5ff796a0bcff147e7f';
+    trc20AddressEl.textContent = 'THX7aZumSYBwB7oRRzA7X7MuNRcX8kF6dd';
+
+    // ----- Helper functions -----
+    function getDiscountedPrice(baseUSD, brandName) {
+      const disc = discountPercentages[brandName] || 12; // fallback 12%
+      return baseUSD * (1 - disc / 100);
+    }
+
+    function formatCurrency(amount, currCode) {
+      const curr = currencies.find(c => c.code === currCode) || currencies[0];
+      const converted = amount * curr.rate;
+      // Format with 2 decimals for non-whole, or 0 decimals if whole?
+      const isWhole = Math.abs(converted - Math.round(converted)) < 0.01;
+      const decimals = isWhole ? 0 : 2;
+      return curr.symbol + converted.toFixed(decimals);
+    }
+
+    // Convert USD amount to USDT (1:1) but maybe include small buffer? we keep 1:1
+    function usdToUSDT(usdAmount) {
+      return (usdAmount * USD_TO_USDT).toFixed(2);
+    }
+
+    // Update payment panel based on selectedCard
+    function updatePaymentPanel() {
+      if (!selectedCard) {
+        selectedCardNameEl.textContent = 'No card selected';
+        payPriceEl.textContent = '—';
+        originalPriceEl.textContent = '';
+        usdtEquivalentEl.textContent = '≈ 0 USDT';
+        return;
+      }
+
+      const brand = selectedCard.brand;
+      const denomUSD = selectedCard.denomination;
+      const currencyCode = selectedCard.currencyCode;
+
+      const originalUSD = denomUSD;
+      const discountedUSD = getDiscountedPrice(originalUSD, brand.name);
+      const originalFormatted = formatCurrency(originalUSD, currencyCode);
+      const discountedFormatted = formatCurrency(discountedUSD, currencyCode);
+
+      selectedCardNameEl.textContent = `${brand.name} · ${formatCurrency(denomUSD, currencyCode)}`;
+      payPriceEl.textContent = discountedFormatted;
+      originalPriceEl.textContent = originalFormatted;
+
+      const usdtAmount = usdToUSDT(discountedUSD);
+      usdtEquivalentEl.textContent = `≈ ${usdtAmount} USDT`;
+    }
+
+    // Render cards grid based on search term
+    function renderCards() {
+      const term = currentSearchTerm.trim().toLowerCase();
+      const filtered = giftCardBrands.filter(brand =>
+        brand.name.toLowerCase().includes(term)
+      );
+
+      if (filtered.length === 0) {
+        cardsGrid.innerHTML = `<div class="no-cards"><i class="fas fa-search" style="font-size:2rem; margin-bottom:1rem;"></i><br>No gift cards found.</div>`;
+        return;
+      }
+
+      let html = '';
+      filtered.forEach(brand => {
+        // default state for this card (if not selected, use USD, denomination 50)
+        let activeCurrencyCode = 'USD';
+        let activeDenom = 50; // default
+        // if this brand is currently selected, use its state
+        if (selectedCard && selectedCard.brand.name === brand.name) {
+          activeCurrencyCode = selectedCard.currencyCode;
+          activeDenom = selectedCard.denomination;
+        }
+
+        const discount = discountPercentages[brand.name] || 12;
+        // Build currency selector
+        let currencyOptionsHtml = '';
+        currencies.forEach(curr => {
+          currencyOptionsHtml += `<span class="currency-opt ${curr.code === activeCurrencyCode ? 'active' : ''}" data-brand="${brand.name}" data-currency="${curr.code}">${curr.symbol} ${curr.code}</span>`;
+        });
+
+        // Build denomination selector (show only a subset? we show all but maybe scroll? We'll show all but smaller)
+        let denomOptionsHtml = '';
+        denominationsUSD.forEach(denom => {
+          // display denom in active currency
+          const displayVal = formatCurrency(denom, activeCurrencyCode);
+          denomOptionsHtml += `<span class="denom-opt ${denom === activeDenom ? 'active' : ''}" data-brand="${brand.name}" data-currency="${activeCurrencyCode}" data-denom="${denom}">${displayVal}</span>`;
+        });
+
+        // compute display price (discounted) in active currency for the card's default preview
+        const discountedUSD = getDiscountedPrice(activeDenom, brand.name);
+        const discountedFormatted = formatCurrency(discountedUSD, activeCurrencyCode);
+        const originalFormatted = formatCurrency(activeDenom, activeCurrencyCode);
+
+        html += `
+          <div class="gift-card" data-brand="${brand.name}">
+            <div class="card-logo"><i class="fab ${brand.icon}"></i></div>
+            <h3>${brand.name} Gift Card</h3>
+            <div class="card-meta">
+              <span>${discount}% off</span>
+              <span class="discount-badge">-${discount}%</span>
+            </div>
+            <div class="card-currency-selector">
+              ${currencyOptionsHtml}
+            </div>
+            <div class="denom-selector">
+              ${denomOptionsHtml}
+            </div>
+            <div style="font-size:1.1rem; font-weight:700; margin: 4px 0 10px;">
+              ${discountedFormatted} <span style="font-weight:400; font-size:0.8rem; color:#6b7d9b; text-decoration:line-through;">${originalFormatted}</span>
+            </div>
+            <button class="buy-btn" data-brand="${brand.name}"><i class="fas fa-shopping-bag"></i> Buy</button>
+          </div>
+        `;
+      });
+
+      cardsGrid.innerHTML = html;
+
+      // Attach event listeners after render
+      attachCardEvents();
+    }
+
+    function attachCardEvents() {
+      // Currency option clicks
+      document.querySelectorAll('.currency-opt').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const brandName = el.dataset.brand;
+          const newCurrency = el.dataset.currency;
+          // Update selectedCard if this brand is currently selected, else create a default selection? 
+          // Better: just re-render with new state, but we need to store per-brand currency? 
+          // Simplest: if the card is selected, update its currency; else do nothing special, but we want the currency toggle to affect that card's preview.
+          // We'll update the selectedCard if it's the same brand, else we just visually update the card preview by re-rendering with a temporary state.
+          // To avoid complexity, we'll treat currency clicks as changing the *preview* for that brand only.
+          // But since we don't store per-brand state, we'll set a temporary brand state in a map, but let's keep it simple: if clicked brand is selected, update selectedCard.currencyCode.
+          if (selectedCard && selectedCard.brand.name === brandName) {
+            selectedCard.currencyCode = newCurrency;
+            // also keep denomination
+            renderCards();
+            updatePaymentPanel();
+          } else {
+            // just show alert? better: we set a "previewState" for that brand? We'll do a lightweight approach: store a map of brand->{currency, denom} for preview.
+            // For simplicity, we'll update the selectedCard to this brand with default denom and new currency, but that would auto-select the card (maybe unwanted). 
+            // Instead, we just re-render with a special temporary state: 
+            // We'll use a simpler method: since the card is not selected, clicking currency does nothing but we can still show it visually? We'll instead update a global preview map.
+            // For brevity, we skip and re-render with default (the currency won't change unless card is selected). 
+            // But to satisfy UX, we'll handle it by allowing currency change only when card is selected? That's confusing.
+            // Let's improve: update the card's preview by using a "previewState" map.
+            // We'll implement a simple previewBrandState object.
+            // But to keep this demo concise and functional, we'll make currency clicks also select the card with that currency.
+            // That might be acceptable: selecting a card implies you want to buy it.
+            // We'll set selectedCard to this brand, denom 50, currency = newCurrency.
+            const brand = giftCardBrands.find(b => b.name === brandName);
+            if (brand) {
+              selectedCard = {
+                brand: brand,
+                denomination: 50,
+                currencyCode: newCurrency
+              };
+              renderCards();
+              updatePaymentPanel();
+            }
+          }
+        });
+      });
+
+      // Denomination option clicks
+      document.querySelectorAll('.denom-opt').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const brandName = el.dataset.brand;
+          const currency = el.dataset.currency;
+          const denom = parseInt(el.dataset.denom, 10);
+          const brand = giftCardBrands.find(b => b.name === brandName);
+          if (brand) {
+            selectedCard = {
+              brand: brand,
+              denomination: denom,
+              currencyCode: currency
+            };
+            renderCards();
+            updatePaymentPanel();
+          }
+        });
+      });
+
+      // Buy button click
+      document.querySelectorAll('.buy-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const brandName = btn.dataset.brand;
+          const brand = giftCardBrands.find(b => b.name === brandName);
+          if (brand) {
+            // if there's already a selected card for this brand, use its denom & currency, else default
+            let denom = 50;
+            let currency = 'USD';
+            if (selectedCard && selectedCard.brand.name === brandName) {
+              denom = selectedCard.denomination;
+              currency = selectedCard.currencyCode;
+            }
+            selectedCard = {
+              brand: brand,
+              denomination: denom,
+              currencyCode: currency
+            };
+            renderCards();
+            updatePaymentPanel();
+            // Scroll to payment panel on mobile? optional
+            if (window.innerWidth < 900) {
+              document.querySelector('.payment-panel').scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        });
+      });
+
+      // Also clicking on the card itself could select? We'll not for now to avoid conflicts.
+    }
+
+    // Search input listener
+    searchInput.addEventListener('input', (e) => {
